@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Connect Wallet — NFTVerse</title>
+
+    <!-- Google fonts used in the design -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="wallet.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="menu-icon" id="menu-btn">
+        <i class="bx bx-menu"></i>
+      </div>
+
+      <div class="logo">
+        <h1>NFT<span>Verse</span></h1>
+      </div>
+
+      <ul class="nav-links" id="nav-menu">
+        <li>
+          <a href="index.html"><i class="bx bxs-home-alt-2"></i>Home</a>
+        </li>
+        <li>
+          <a href="explore.html"><i class="bx bxs-store-alt"></i>Marketplace</a>
+        </li>
+        <li>
+          <a href="create.html"><i class="bx bx-wrench"></i>Create</a>
+        </li>
+        <li>
+          <a href="market.html"><i class="bx bxs-analyse"></i>Explore</a>
+        </li>
+        <li>
+          <a href="wallet.html" class="active-tab"
+            ><i class="bx bxs-wallet"></i>Connect Wallet</a
+          >
+        </li>
+        <li>
+          <a href="contact.html"><i class="bx bxs-phone"></i>Contact</a>
+        </li>
+      </ul>
+
+      <div class="overlay" id="overlay"></div>
+    </nav>
+
+    <div class="wallet" role="main">
+      <div class="connect-section">
+        <div class="left">
+          <h1>Connect Your <span>Wallet</span></h1>
+          <p class="lead">
+            Connect your wallet to mint, collect, and manage NFTs. Supports
+            MetaMask, WalletConnect, and Coinbase Wallet.
+          </p>
+
+          <div class="wallet-preview">
+            <div class="small-muted">Ready to explore?</div>
+            <div style="display: flex; gap: 12px; margin-top: 8px">
+              <button
+                id="connectButton"
+                class="btn-primary"
+                aria-haspopup="dialog"
+                aria-controls="walletModal"
+              >
+                <!-- simple plug icon -->
+
+                <p>Connect Wallet</p>
+              </button>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                "
+              >
+                <div class="small-muted tiny">Wallet status</div>
+                <div id="statusPill" class="pill pill--idle tiny">
+                  Not connected
+                </div>
+              </div>
+            </div>
+
+            <div class="note">
+              Tip: If you already have MetaMask installed in your browser,
+              choose MetaMask for the fastest flow.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <div class="small-muted tiny">Your account</div>
+              <div style="font-weight: 700; font-size: 18px; margin-top: 6px">
+                No wallet connected
+              </div>
+            </div>
+            <div class="center">
+              <div style="text-align: right">
+                <div class="small-muted tiny">Network</div>
+                <div style="font-weight: 700; margin-top: 6px">Ethereum</div>
+              </div>
+            </div>
+          </div>
+
+          <hr
+            style="
+              border: none;
+              height: 1px;
+              background: rgba(255, 255, 255, 0.02);
+              margin: 6px 0 6px 0;
+            "
+          />
+
+          <div class="small-muted tiny">Popular wallets</div>
+          <div style="display: flex; gap: 10px; margin-top: 8px">
+            <div class="wallet-icon center" title="MetaMask">
+              <!-- stylized fox-ish shape simplified -->
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <polygon points="12,2 15,8 9,8" fill="#ff8a00" />
+                <polygon points="8,10 16,10 12,18" fill="#ff5722" />
+              </svg>
+            </div>
+            <div class="wallet-icon center" title="WalletConnect">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" fill="#2b8be6" />
+              </svg>
+            </div>
+            <div class="wallet-icon center" title="Coinbase Wallet">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="4"
+                  y="4"
+                  width="16"
+                  height="16"
+                  rx="3"
+                  fill="#0052ff"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px" class="small-muted whyconnect">
+            Why connect?
+          </div>
+          <ul
+            style="margin: 0 0 0 1rem; color: var(--color-text-muted)"
+            class="whyconnect"
+          >
+            <li>Safe signing</li>
+            <li>Total control</li>
+            <li>Instant access</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- modal -->
+    <div
+      id="walletModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="modal-card" role="document">
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+          "
+        >
+          <div>
+            <div style="font-weight: 700">Choose a Wallet</div>
+            <div class="small-muted tiny">
+              Select one of the supported wallets to connect
+            </div>
+          </div>
+          <button
+            id="closeModal"
+            aria-label="Close modal"
+            style="
+              background: transparent;
+              border: 0;
+              color: var(--color-text-muted);
+              cursor: pointer;
+              font-weight: 700;
+            "
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="wallet-list" role="list">
+          <div
+            class="wallet-item"
+            data-wallet="metamask"
+            role="listitem"
+            tabindex="0"
+          >
+            <div class="wallet-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <polygon points="12,2 15,8 9,8" fill="#ff8a00" />
+                <polygon points="8,10 16,10 12,18" fill="#ff5722" />
+              </svg>
+            </div>
+            <div class="wallet-meta">
+              <div class="wallet-title">MetaMask</div>
+              <div class="wallet-desc">
+                Browser extension wallet (fastest in-browser flow)
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="wallet-item"
+            data-wallet="walletconnect"
+            role="listitem"
+            tabindex="0"
+          >
+            <div class="wallet-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" fill="#2b8be6" />
+              </svg>
+            </div>
+            <div class="wallet-meta">
+              <div class="wallet-title">WalletConnect</div>
+              <div class="wallet-desc">Scan a QR code with mobile wallets</div>
+            </div>
+          </div>
+
+          <div
+            class="wallet-item"
+            data-wallet="coinbase"
+            role="listitem"
+            tabindex="0"
+          >
+            <div class="wallet-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="4"
+                  y="4"
+                  width="16"
+                  height="16"
+                  rx="3"
+                  fill="#0052ff"
+                />
+              </svg>
+            </div>
+            <div class="wallet-meta">
+              <div class="wallet-title">Coinbase Wallet</div>
+              <div class="wallet-desc">Mobile & extension wallet</div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: flex-end;
+          "
+        >
+          <div class="small-muted tiny">Need help?</div>
+          <a class="small-muted tiny" href="#">Docs</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- connect status toast (simple) -->
+    <div
+      id="toast"
+      style="
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        padding: 12px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        color: var(--color-text-main);
+        display: none;
+        z-index: 80;
+      "
+    >
+      Connected
+    </div>
+
+    <script>
+      // Utility functions
+      const el = (sel) => document.querySelector(sel);
+      const modal = el("#walletModal");
+      const connectBtn = el("#connectButton");
+      const closeModalBtn = el("#closeModal");
+      const walletItems = document.querySelectorAll(".wallet-item");
+      const statusPill = el("#statusPill");
+      const toast = el("#toast");
+
+      function showModal() {
+        modal.style.display = "flex";
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+      function hideModal() {
+        modal.style.display = "none";
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "auto";
+      }
+
+      connectBtn.addEventListener("click", showModal);
+      closeModalBtn.addEventListener("click", hideModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) hideModal();
+      });
+
+      // Simulated connect flows — replace these with real wallet connectors (ethers.js / web3modal / wagmi) when integrating
+      async function simulateConnect(wallet) {
+        hideModal();
+        showToast("Connecting to " + wallet + "...");
+        // small delay to show the animation
+        await new Promise((r) => setTimeout(r, 900));
+
+        if (wallet === "metamask") {
+          // basic check for injected provider
+          const hasProvider = !!window.ethereum;
+          if (!hasProvider) {
+            showToast("MetaMask not detected in this browser.");
+            return showInstallPrompt("MetaMask");
+          }
+          // Normally here you'd request accounts with ethereum.request({ method: 'eth_requestAccounts' })
+          // We'll simulate a connected account
+          return onConnected("0x" + randomHex(40));
+        }
+
+        if (wallet === "walletconnect") {
+          // WalletConnect normally opens a QR or deep link. We'll simulate success.
+          return onConnected("0x" + randomHex(40));
+        }
+
+        if (wallet === "coinbase") {
+          return onConnected("0x" + randomHex(40));
+        }
+
+        showToast("Unknown wallet");
+      }
+
+      function showInstallPrompt(name) {
+        // simple UX: advise user to install the extension
+        setTimeout(() => {
+          if (
+            confirm(
+              name +
+                " extension not found. Would you like to open the download page?"
+            )
+          ) {
+            window.open("https://metamask.io/", "_blank");
+          }
+        }, 50);
+      }
+
+      function onConnected(address) {
+        // update UI with connected state
+        statusPill.classList.remove("pill--idle");
+        statusPill.classList.add("pill--connected");
+        statusPill.textContent = "Connected";
+
+        // show short address in the card
+        const container = document.querySelector(".card div");
+        const meta = document.createElement("div");
+        meta.className = "connected-box";
+        meta.innerHTML = `
+        <div style="display:flex;gap:10px;align-items:center">
+          <div class="wallet-icon center" style="width:48px;height:48px;border-radius:12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><polygon points="12,2 15,8 9,8" fill="#ff8a00"/><polygon points="8,10 16,10 12,18" fill="#ff5722"/></svg></div>
+          <div style="display:flex;flex-direction:column">
+            <div style="font-weight:700">Connected</div>
+            <div class="muted tiny">Account</div>
+            <div class="addr" style="margin-top:6px">${truncate(address)}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <button id="copyAddr" class="btn-primary" style="padding:8px 12px;font-size:13px">Copy</button>
+          <button id="disconnect" style="background:transparent;border:0;color:var(--color-text-muted);cursor:pointer">Disconnect</button>
+        </div>
+      `;
+
+        // remove existing connection box if present
+        const existing = document.querySelector(".connected-box");
+        if (existing) existing.remove();
+
+        // insert after the first row
+        const card = document.querySelector(".card");
+        card.insertBefore(meta, card.children[3]);
+
+        // attach events
+        el("#copyAddr").addEventListener("click", () => {
+          navigator.clipboard.writeText(address);
+          showToast("Address copied to clipboard");
+        });
+        el("#disconnect").addEventListener("click", disconnect);
+
+        showToast("Wallet connected");
+        return true;
+      }
+
+      function disconnect() {
+        statusPill.classList.remove("pill--connected");
+        statusPill.classList.add("pill--idle");
+        statusPill.textContent = "Not connected";
+        const box = document.querySelector(".connected-box");
+        if (box) box.remove();
+        showToast("Disconnected");
+      }
+
+      function truncate(addr) {
+        return addr.slice(0, 6) + "..." + addr.slice(-4);
+      }
+      function randomHex(len) {
+        const chars = "0123456789abcdef";
+        let s = "";
+        for (let i = 0; i < len; i++)
+          s += chars[Math.floor(Math.random() * chars.length)];
+        return s;
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.style.display = "block";
+        toast.style.opacity = 1;
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          toast.style.transition = "opacity .36s ease";
+          toast.style.opacity = 0;
+          setTimeout(() => (toast.style.display = "none"), 380);
+        }, 2000);
+      }
+
+      // wire wallet options
+      walletItems.forEach((item) => {
+        item.addEventListener("click", () =>
+          simulateConnect(item.dataset.wallet)
+        );
+        item.addEventListener("keypress", (e) => {
+          if (e.key === "Enter" || e.key === " ")
+            simulateConnect(item.dataset.wallet);
+        });
+      });
+
+      // Accessibility: close modal with escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideModal();
+      });
+
+      // initial status check (if a wallet is already connected via provider you could detect here)
+      (function init() {
+        // If you want to auto-detect a connected provider, implement here
+      })();
+
+      const menuBtn = document.getElementById("menu-btn");
+      const navMenu = document.getElementById("nav-menu");
+      const overlay = document.getElementById("overlay");
+
+      menuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        overlay.classList.toggle("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+      const activeLink = document.querySelector(".active-tab");
+      navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          if (!link.classList.contains("active-tab")) {
+            activeLink.classList.remove("active-tab");
+          }
+        });
+
+        link.addEventListener("mouseleave", () => {
+          activeLink.classList.add("active-tab");
+        });
+      });
+    </script>
+  </body>
+</html>

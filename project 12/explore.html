@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NFT Marketplace</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="explore.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="menu-icon" id="menu-btn">
+        <i class="bx bx-menu"></i>
+      </div>
+
+      <div class="logo">
+        <h1>NFT<span>Verse</span></h1>
+      </div>
+
+       <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html" ><i class='bx bxs-home-alt-2'></i>Home</a></li>
+            <li><a href="explore.html" class="active-tab"><i class='bx bxs-store-alt'></i>Marketplace</a></li>
+            <li><a href="create.html"><i class='bx bx-wrench'></i></i>Create</a></li>
+            <li><a href="market.html"><i class='bx bxs-analyse'></i>Explore</a></li>
+            <li><a href="wallet.html"><i class='bx bxs-wallet'></i>Connect Wallet</a></li>
+            <li><a href="contact.html"><i class='bx bxs-phone'></i></i>Contact</a></li>
+          </ul>
+
+      <div class="overlay" id="overlay"></div>
+    </nav>
+
+    <div class="marketplace-title">
+      <h2>Discover curated <span>digital collections</span></h2>
+      <p>
+        A simple, secure, and aesthetic marketplace. Discover, collect, and
+        support local creators.
+      </p>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M21 21l-4.35-4.35"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <circle
+            cx="11"
+            cy="11"
+            r="6"
+            stroke="currentColor"
+            stroke-width="2.5"
+          ></circle>
+        </svg>
+        <input id="search" placeholder="Search collections..." />
+      </div>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="hero-left">
+          <div class="filters">
+            <button>All</button>
+            <button>Art</button>
+            <button>Music</button>
+            <button>3D</button>
+            <button>Games</button>
+            <button>Photography</button>
+            <button>Virtual Worlds</button>
+            <button>Trading Cards</button>
+            <button>Collectibles</button>
+            <button>Domain Names</button>
+            <button>Utility</button>
+            <button>Fashion</button>
+            <button>Sports</button>
+            <button>Memes</button>
+          </div>
+        </div>
+        <div style="text-align: right" class="hero-right">
+          <div style="font-size: 12px; color: var(--color-text-muted)">
+            Total collections
+          </div>
+          <div
+            style="
+              font-family: var(--font-heading);
+              font-size: 28px;
+              margin-top: 6px;
+            "
+            id="totalCount"
+          >
+            0
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" id="marketGrid"></section>
+
+    </main>
+
+    <!-- modal -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal">
+        <div class="left"><img src="" alt="nft" id="modalImg" /></div>
+        <div class="right">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+          >
+            <h3 id="modalTitle">Title</h3>
+            <button class="close" id="closeModal">✕</button>
+          </div>
+          <p id="modalAuthor" style="color: var(--color-text-muted)">by —</p>
+          <p
+            id="modalDesc"
+            style="margin-top: 12px; color: var(--color-text-muted)"
+          >
+            Description
+          </p>
+          <div
+            style="
+              margin-top: 16px;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            <div style="font-size: 14px; color: var(--color-text-muted)">
+              Price
+            </div>
+            <div
+              style="font-family: var(--font-heading); font-size: 20px"
+              id="modalPrice"
+            >
+              0.0 ETH
+            </div>
+          </div>
+
+          <div style="margin-top: 22px; display: flex; gap: 10px">
+            <button class="btn buy" id="buyNow">Buy Now</button>
+            <button class="btn ghost" id="makeOffer">Make Offer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Success!</div>
+
+    <script>
+      // ===================== DATASET =====================
+      const nfts = [
+        {
+          id: 1,
+          title: "Cyber Ape",
+          author: "@digitalshaman",
+          category: "photography",
+          price: 2.75,
+          img: "image/monkey.jpg",
+          desc: "A symbol of digital freedom with a captivating cyberpunk edge.",
+        },
+        {
+          id: 2,
+          title: "Void Whisperer",
+          author: "ZedNova",
+          category: "art",
+          price: 3.5,
+          img: "image/void2.jpg",
+          desc: "A mysterious figure from an unseen realm.",
+        },
+        {
+          id: 3,
+          title: "Conspiration",
+          author: "Bokewi",
+          category: "game",
+          price: 3.5,
+          img: "image/dadu.jpg",
+          desc: "A game of strategy in a world of shadows and intrigue.",
+        },
+        {
+          id: 4,
+          title: "FallWater",
+          author: "masMAs",
+          category: "3d",
+          price: 2.4,
+          img: "image/water3d.jpg",
+          desc: " The beauty of a frozen virtual waterfall, trapped in time.",
+        },
+        {
+          id: 5,
+          title: "pixTract",
+          author: "@digitalshaman",
+          category: "game",
+          price: 2.75,
+          img: "image/pixel.jpg",
+          desc: "A legendary pixel weapon with an untold history.",
+        },
+        {
+          id: 6,
+          title: "Kudus",
+          author: "BoimArt",
+          category: "3d",
+          price: 3.5,
+          img: "image/white3d.jpg",
+          desc: " A 3D masterpiece infused with timeless tradition.",
+        },
+        {
+          id: 7,
+          title: "MonaPixel",
+          author: "digitalshaman",
+          category: "art",
+          price: 5.0,
+          img: "image/monalisa.jpg",
+          desc: "Mona Lisa reimagined in vibrant pixel form.",
+        },
+        {
+          id: 8,
+          title: "Pixel Punk",
+          author: "RetroWave",
+          category: "art",
+          price: 1.8,
+          img: "image/manpixels.jpg",
+          desc: "Digital rebellion in a retro pixel style.",
+        },
+        {
+          id: 9,
+          title: "Crypto Cat",
+          author: "MetaPaws",
+          category: "photography",
+          price: 0.9,
+          img: "image/cat.jpg",
+          desc: "A mysterious feline with blockchain charm.",
+        },
+        {
+          id: 10,
+          title: "Neon Samurai",
+          author: "BladeRunnerX",
+          category: "photography",
+          price: 4.7,
+          img: "image/neon.jpg",
+          desc: "A futuristic warrior glowing in neon glory.",
+        },
+        {
+          id: 11,
+          title: "Dream",
+          author: "DrakoVerse",
+          category: "art",
+          price: 6.3,
+          img: "image/eyesart.jpg",
+          desc: "A visual journey into boundless dreams.",
+        },
+        {
+          id: 12,
+          title: "BnW Fight",
+          author: "SpaceTail",
+          category: "photography",
+          price: 2.4,
+          img: "image/catur.jpg",
+          desc: "A classic duel in bold black and white.",
+        },
+        {
+          id: 13,
+          title: "HelloWorld",
+          author: "NightFang",
+          category: "3d",
+          price: 3.1,
+          img: "image/wrld3d.jpg",
+          desc: "A fresh digital universe ready to explore.",
+        },
+        {
+          id: 14,
+          title: "Holo Bird",
+          author: "NeonFeather",
+          category: "photography",
+          price: 1.5,
+          img: "image/bird.jpg",
+          desc: "A holographic bird soaring through another dimension.",
+        },
+        {
+          id: 15,
+          title: "Lunar Rabbit",
+          author: "MoonHopper",
+          category: "photography",
+          price: 2.0,
+          img: "image/lunar.jpg",
+          desc: "The moon’s legendary rabbit in modern form.",
+        },
+        {
+          id: 16,
+          title: "Nebula Runner",
+          author: "MiraX",
+          category: "photography",
+          price: 3.0,
+          img: "image/nebula2.jpg",
+          desc: "Racing through the heart of a cosmic nebula.",
+        },
+        {
+          id: 17,
+          title: "Pixel Samurai",
+          author: "@byteforge",
+          category: "photography",
+          price: 1.95,
+          img: "image/samurai.jpg",
+          desc: "A pixel warrior of honor and courage.",
+        },
+        {
+          id: 18,
+          title: "Nebula Child",
+          author: "@lunalabs",
+          category: "photography",
+          price: 3.2,
+          img: "image/nebula.jpg",
+          desc: "A star-born child embraced by the nebula.",
+        },
+        {
+          id: 19,
+          title: "Void Seer",
+          author: "@astralcore",
+          category: "3d",
+          price: 4.5,
+          img: "image/seer.jpg",
+          desc: "A prophet gazing into the depths of nothingness.",
+        },
+        {
+          id: 20,
+          title: "Void Whisperer 2",
+          author: "@noah",
+          category: "photography",
+          price: 2.8,
+          img: "image/void2.jpg",
+          desc: "The second whisper from the calling void.",
+        },
+      ];
+
+      // ===================== DOM ELEMENTS =====================
+      const marketGrid = document.getElementById("marketGrid");
+      const totalCount = document.getElementById("totalCount");
+      // ===================== RENDER FUNCTION =====================
+      function render(items) {
+        marketGrid.innerHTML = "";
+        items.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+      <img src="${item.img}" alt="${item.title}" loading="lazy" />
+      <div class="meta">
+        <h3>${item.title}</h3>
+        <p>${item.author}</p>
+        <div class="price">
+          <div class="badge">${item.category.toUpperCase()}</div>
+          <div style="text-align:right">
+            <div style="font-weight:600">${
+              item.price ? item.price.toFixed(2) : "0.00"
+            } ETH</div>
+            <div style="font-size:12px;color:var(--color-text-muted)">1 of 1</div>
+          </div>
+        </div>
+      </div>
+      <footer class="copy">
+        <button class="ghost" data-id="${item.id}">Details</button>
+        <button class="buy" data-id="${item.id}">Buy</button>
+      </footer>
+    `;
+          marketGrid.appendChild(card);
+        });
+        totalCount.textContent = items.length;
+      }
+
+      // Initial render
+      render(nfts);
+
+      // ===================== SEARCH =====================
+      document.getElementById("search").addEventListener("input", () => {
+        const q = document.getElementById("search").value.trim().toLowerCase();
+        const filtered = nfts.filter(
+          (n) =>
+            n.title.toLowerCase().includes(q) ||
+            n.author.toLowerCase().includes(q) ||
+            n.category.toLowerCase().includes(q)
+        );
+        render(filtered);
+      });
+
+      // ===================== FILTER BUTTONS =====================
+      document.querySelector(".filters").addEventListener("click", (e) => {
+        if (e.target.tagName === "BUTTON") {
+          document
+            .querySelectorAll(".filters button")
+            .forEach((btn) => btn.classList.remove("active"));
+          e.target.classList.add("active");
+          const category = e.target.textContent.toLowerCase();
+          if (category === "all") {
+            render(nfts);
+          } else {
+            render(nfts.filter((n) => n.category.toLowerCase() === category));
+          }
+        }
+      });
+
+      // ===================== MODAL =====================
+      const backdrop = document.getElementById("modalBackdrop");
+      const modalImg = document.getElementById("modalImg");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalAuthor = document.getElementById("modalAuthor");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalPrice = document.getElementById("modalPrice");
+
+      function openModal(nft) {
+        modalImg.src = nft.img;
+        modalTitle.textContent = nft.title;
+        modalAuthor.textContent = "by " + nft.author;
+        modalDesc.textContent = nft.desc;
+        modalPrice.textContent =
+          (nft.price ? nft.price.toFixed(2) : "0.00") + " ETH";
+        backdrop.style.display = "flex";
+      }
+
+      document.body.addEventListener("click", (e) => {
+        if (e.target.matches("button[data-id]")) {
+          const nft = nfts.find((x) => x.id === Number(e.target.dataset.id));
+          openModal(nft);
+        }
+      });
+
+      document
+        .getElementById("closeModal")
+        .addEventListener("click", () => (backdrop.style.display = "none"));
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.style.display = "none";
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") backdrop.style.display = "none";
+      });
+
+      // ===================== BUY NOW =====================
+      const toast = document.getElementById("toast");
+      document.getElementById("buyNow").addEventListener("click", () => {
+        toast.textContent = "Payment successful, thank you!";
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+          backdrop.style.display = "none";
+        }, 1800);
+      });
+
+ const menuBtn = document.getElementById("menu-btn");
+      const navMenu = document.getElementById("nav-menu");
+      const overlay = document.getElementById("overlay");
+
+      menuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        overlay.classList.toggle("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+
+      const activeLink = document.querySelector(".active-tab");
+navMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("mouseenter", () => {
+    if (!link.classList.contains("active-tab")) {
+      activeLink.classList.remove("active-tab");
+    }
+  });
+
+  link.addEventListener("mouseleave", () => {
+    activeLink.classList.add("active-tab");
+  });
+});
+      
+    </script>
+  </body>
+</html>
+
+<!--  -->

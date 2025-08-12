@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="market.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="menu-icon" id="menu-btn">
+        <i class="bx bx-menu"></i>
+      </div>
+
+      <div class="logo">
+        <h1>NFT<span>Verse</span></h1>
+      </div>
+
+       <ul class="nav-links" id="nav-menu">
+            <li><a href="index.html" ><i class='bx bxs-home-alt-2'></i>Home</a></li>
+            <li><a href="explore.html"><i class='bx bxs-store-alt'></i>Marketplace</a></li>
+            <li><a href="create.html"><i class='bx bx-wrench'></i></i>Create</a></li>
+            <li><a href="market.html" class="active-tab"><i class='bx bxs-analyse'></i>Explore</a></li>
+            <li><a href="wallet.html"><i class='bx bxs-wallet'></i>Connect Wallet</a></li>
+            <li><a href="contact.html"><i class='bx bxs-phone'></i></i>Contact</a></li>
+          </ul>
+
+      <div class="overlay" id="overlay"></div>
+    </nav>
+
+    <section class="market">
+      <div class="market-content">
+        <h2 class="section-title">Explore the <span>Marketplace</span></h2>
+        <p class="section-subtitle">
+          Discover unique digital assets from top creators
+        </p>
+
+        <div class="search-box">
+          <form action="" class="box-finds" onsubmit="return false;">
+            <i class="bx bx-search"></i>
+            <input type="text" id="searchInput" placeholder="Search NFTs..." />
+            
+          </form>
+        </div>
+
+        <div class="market-product">
+          <div class="filters">
+            <button>All</button>
+            <button>Art</button>
+            <button>Music</button>
+            <button>3D</button>
+            <button>Games</button>
+            <button>Photography</button>
+            <button>Virtual Worlds</button>
+            <button>Trading Cards</button>
+            <button>Collectibles</button>
+            <button>Domain Names</button>
+            <button>Utility</button>
+            <button>Fashion</button>
+            <button>Sports</button>
+            <button>Memes</button>
+          </div>
+
+          <div class="market-grid">
+            <div class="market-card">
+              <img src="image/monkey.jpg" alt="Cyber Ape" />
+              <div class="nft-info">
+                <h3>Cyber Ape</h3>
+                <p>by @digitalshaman</p>
+                <span class="price">2.75 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/void2.jpg" alt="Cyber Ape" />
+              <div class="nft-info">
+                <h3>Void Whisperer</h3>
+                <p>by ZedNova</p>
+                <span class="price">3.5 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/dadu.jpg" />
+              <div class="nft-info">
+                <h3>Conspiration</h3>
+                <p>by Bokewi</p>
+                <span class="price">3.5 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/water3d.jpg" alt="Cyber Ape" />
+              <div class="nft-info">
+                <h3>FallWater</h3>
+                <p>by masMAs</p>
+                <span class="price">3.5 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/pixel.jpg" />
+              <div class="nft-info">
+                <h3>PixTract</h3>
+                <p>by @digitalshaman</p>
+                <span class="price">2.75 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/white3d.jpg" alt="Void Whisperer" />
+              <div class="nft-info">
+                <h3>Kudus</h3>
+                <p>by BoimArt</p>
+                <span class="price">3.5 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/monalisa.jpg" alt="Cyber Ape" />
+              <div class="nft-info">
+                <h3>MonaPixel</h3>
+                <p>by DigitalShaman</p>
+                <span class="price">5.0 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/manpixels.jpg" alt="Pixel Punk" />
+              <div class="nft-info">
+                <h3>Pixel Punk</h3>
+                <p>by RetroWave</p>
+                <span class="price">1.8 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/cat.jpg" alt="Crypto Cat" />
+              <div class="nft-info">
+                <h3>Crypto Cat</h3>
+                <p>by MetaPaws</p>
+                <span class="price">0.9 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/neon.jpg" alt="Neon Samurai" />
+              <div class="nft-info">
+                <h3>Neon Samurai</h3>
+                <p>by BladeRunnerX</p>
+                <span class="price">4.7 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/eyesart.jpg" alt="Meta Dragon" />
+              <div class="nft-info">
+                <h3>Dream</h3>
+                <p>by DrakoVerse</p>
+                <span class="price">6.3 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/catur.jpg" alt="Astro Fox" />
+              <div class="nft-info">
+                <h3>BnW Fight</h3>
+                <p>by SpaceTail</p>
+                <span class="price">2.4 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/wrld3d.jpg" alt="Shadow Wolf" />
+              <div class="nft-info">
+                <h3>HelloWorld</h3>
+                <p>by NightFang</p>
+                <span class="price">3.1 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/bird.jpg" alt="Holo Bird" />
+              <div class="nft-info">
+                <h3>Holo Bird</h3>
+                <p>by NeonFeather</p>
+                <span class="price">1.5 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/lunar.jpg" alt="Lunar Rabbit" />
+              <div class="nft-info">
+                <h3>Lunar Rabbit</h3>
+                <p>by MoonHopper</p>
+                <span class="price">2.0 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/nebula2.jpg" />
+              <div class="nft-info">
+                <h3>Nebula Runner</h3>
+                <p>by MiraX</p>
+                <span class="price">2.1 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/samurai.jpg" />
+              <div class="nft-info">
+                <h3>Pixel Samurai</h3>
+                <p>by @byteforge</p>
+                <span class="price">1.95 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/nebula.jpg" />
+              <div class="nft-info">
+                <h3>Nebula Child</h3>
+                <p>by @lunalabs</p>
+                <span class="price">3.2 ETH</span>
+              </div>
+            </div>
+
+            <div class="market-card">
+              <img src="image/seer.jpg" />
+              <div class="nft-info">
+                <h3>Void Seer</h3>
+                <p>by @astralcore</p>
+                <span class="price">4.5 ETH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document
+        .getElementById("searchInput")
+        .addEventListener("keyup", function () {
+          let filter = this.value.toLowerCase();
+          let cards = document.querySelectorAll(".market-card");
+
+          cards.forEach((card) => {
+            let text = card.textContent.toLowerCase();
+            if (text.includes(filter)) {
+              card.style.display = "";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+
+       const menuBtn = document.getElementById("menu-btn");
+      const navMenu = document.getElementById("nav-menu");
+      const overlay = document.getElementById("overlay");
+
+      menuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        overlay.classList.toggle("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+
+      const activeLink = document.querySelector(".active-tab");
+navMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("mouseenter", () => {
+    if (!link.classList.contains("active-tab")) {
+      activeLink.classList.remove("active-tab");
+    }
+  });
+
+  link.addEventListener("mouseleave", () => {
+    activeLink.classList.add("active-tab");
+  });
+});
+    </script>
+  </body>
+</html>

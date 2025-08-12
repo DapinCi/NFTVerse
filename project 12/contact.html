@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NFTVerse — Contact</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="contact.css" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="menu-icon" id="menu-btn">
+        <i class="bx bx-menu"></i>
+      </div>
+
+      <div class="logo">
+        <h1>NFT<span>Verse</span></h1>
+      </div>
+
+      <ul class="nav-links" id="nav-menu">
+        <li>
+          <a href="index.html"><i class="bx bxs-home-alt-2"></i>Home</a>
+        </li>
+        <li>
+          <a href="explore.html"><i class="bx bxs-store-alt"></i>Marketplace</a>
+        </li>
+        <li>
+          <a href="create.html"><i class="bx bx-wrench"></i>Create</a>
+        </li>
+        <li>
+          <a href="market.html"><i class="bx bxs-analyse"></i>Explore</a>
+        </li>
+        <li>
+          <a href="wallet.html"><i class="bx bxs-wallet"></i>Connect Wallet</a>
+        </li>
+        <li>
+          <a href="contact.html" class="active-tab"
+            ><i class="bx bxs-phone"></i>Contact</a
+          >
+        </li>
+      </ul>
+
+      <div class="overlay" id="overlay"></div>
+    </nav>
+
+    <main class="contact-section" role="region" aria-labelledby="contact-title">
+      <div class="contact-wrap">
+        <div class="left">
+          <h2 id="contact-title">Get in touch with NFT<span>Verse</span></h2>
+          <p class="lead">
+            Have a collaboration, press inquiry, or project idea? Tell us
+            briefly and we'll respond within 1-2 business days. Keep it concise
+            — we love clarity.
+          </p>
+
+          <div class="info">
+            <div class="item">
+              <i class="bx bxl-gmail"></i>
+              <p style="opacity: 0.9">hello@nftverse.io</p>
+            </div>
+            <div class="item">
+              <i class="bx bxs-joystick-button"></i>
+              <p style="opacity: 0.9">Remote — Global</p>
+            </div>
+            <div class="item">
+              <i class="bx bxs-time"></i>
+              <p style="opacity: 0.9">Mon–Fri, 9AM–5PM UTC+7</p>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 18px;
+              display: flex;
+              gap: 10px;
+              align-items: center;
+            "
+          >
+            <button
+              class="icon-btn"
+              title="Twitter"
+              aria-label="NFTVerse on Twitter"
+            >
+              <!-- twitter svg -->
+              <!-- <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+              >
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9.06 9.06 0 0 1-2.88 1.1A4.51 4.51 0 0 0 12 4.77a12.8 12.8 0 0 1-9.29-4.72s-4 9 5 13a13 13 0 0 1-7 2c9 5 20 0 20-11.5A4.5 4.5 0 0 0 23 3z"
+                  fill="currentColor"
+                  opacity="0.9"
+                ></path>
+              </svg> -->
+              <i class="bx bxl-twitter"></i>
+            </button>
+            <button
+              class="icon-btn"
+              title="Discord"
+              aria-label="NFTVerse on Discord"
+            >
+              <i class="bx bxl-discord"></i>
+            </button>
+            <button
+              class="icon-btn"
+              title="Instagram"
+              aria-label="NFTVerse on Instagram"
+            >
+              <i class="bx bxl-instagram"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="card" aria-hidden="false">
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+                aria-required="true"
+              />
+              <div class="hint">
+                <span class="error" id="nameError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@yourdomain.com"
+                autocomplete="email"
+                required
+                aria-required="true"
+              />
+              <div class="hint">
+                <span class="error" id="emailError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Briefly describe your project or inquiry (max 500 chars)"
+                maxlength="500"
+                required
+                aria-required="true"
+              ></textarea>
+              <div class="hint">
+                <small id="charCount" style="color: var(--color-text-muted)"
+                  >0 / 500</small
+                ><span
+                  class="error"
+                  id="messageError"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn" id="sendBtn">
+                Send Message
+              </button>
+              <div style="color: var(--color-text-muted); font-size: 13px">
+                Or email us at
+                <strong style="color: var(--color-accent)"
+                  >hello@nftverse.io</strong
+                >
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      // Basic real-time validation + micro interactions
+      (function () {
+        const form = document.getElementById("contactForm");
+        const nameI = document.getElementById("name");
+        const emailI = document.getElementById("email");
+        const msgI = document.getElementById("message");
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const messageError = document.getElementById("messageError");
+        const charCount = document.getElementById("charCount");
+        const toast = document.getElementById("toast");
+
+        function showToast(text, ok = true) {
+          toast.textContent = text;
+          toast.style.display = "block";
+          toast.style.borderColor = ok
+            ? "rgba(126,246,193,0.15)"
+            : "rgba(255,123,123,0.15)";
+          setTimeout(() => (toast.style.display = "none"), 3500);
+        }
+
+        function validEmail(v) {
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        }
+
+        function validateName() {
+          const v = nameI.value.trim();
+          if (!v) {
+            nameError.textContent = "Name is required";
+            return false;
+          }
+          if (v.length < 2) {
+            nameError.textContent = "Too short";
+            return false;
+          }
+          nameError.textContent = "";
+          return true;
+        }
+
+        function validateEmail() {
+          const v = emailI.value.trim();
+          if (!v) {
+            emailError.textContent = "Email is required";
+            return false;
+          }
+          if (!validEmail(v)) {
+            emailError.textContent = "Invalid email";
+            return false;
+          }
+          emailError.textContent = "";
+          return true;
+        }
+
+        function validateMessage() {
+          const v = msgI.value.trim();
+          if (!v) {
+            messageError.textContent = "Message cannot be empty";
+            return false;
+          }
+          if (v.length < 10) {
+            messageError.textContent = "Please write at least 10 characters";
+            return false;
+          }
+          messageError.textContent = "";
+          return true;
+        }
+
+        // live listeners
+        nameI.addEventListener("input", validateName);
+        emailI.addEventListener("input", validateEmail);
+        msgI.addEventListener("input", () => {
+          validateMessage();
+          charCount.textContent = msgI.value.length + " / 500";
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const ok = validateName() & validateEmail() & validateMessage();
+          if (!ok) {
+            showToast("Please fix the errors before sending", false);
+            return;
+          }
+
+          // simulate sending — in real app replace with fetch to API
+          const payload = {
+            name: nameI.value.trim(),
+            email: emailI.value.trim(),
+            message: msgI.value.trim(),
+            timestamp: new Date().toISOString(),
+          };
+
+          // micro-copy success
+          showToast(
+            "Thanks! Your message has been received — we'll reply soon."
+          );
+          form.reset();
+          charCount.textContent = "0 / 500";
+
+          // small visual flourish
+          document
+            .getElementById("sendBtn")
+            .animate(
+              [
+                { transform: "scale(1)" },
+                { transform: "scale(.98)" },
+                { transform: "scale(1)" },
+              ],
+              { duration: 360, easing: "cubic-bezier(.2,.9,.3,1)" }
+            );
+
+          // debug: log payload (remove in production)
+          console.log("Contact payload", payload);
+        });
+
+        // accessibility: keyboard friendly
+        document.querySelectorAll(".icon-btn").forEach((b) => {
+          b.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              b.click();
+            }
+          });
+        });
+      })();
+
+      const menuBtn = document.getElementById("menu-btn");
+      const navMenu = document.getElementById("nav-menu");
+      const overlay = document.getElementById("overlay");
+
+      menuBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+        overlay.classList.toggle("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+
+      const activeLink = document.querySelector(".active-tab");
+      navMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          if (!link.classList.contains("active-tab")) {
+            activeLink.classList.remove("active-tab");
+          }
+        });
+
+        link.addEventListener("mouseleave", () => {
+          activeLink.classList.add("active-tab");
+        });
+      });
+    </script>
+  </body>
+</html>
